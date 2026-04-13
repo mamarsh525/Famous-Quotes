@@ -21,8 +21,11 @@ app.get('/', async (req, res) => {
    let sql = `SELECT authorId, firstName, lastName
               FROM authors
               ORDER BY lastName`;
-   const [authors] = await pool.query(sql);              
-   res.render('home.ejs', {authors})
+    let sql2 = `SELECT DISTINCT category
+                FROM quotes`;
+   const [authors] = await pool.query(sql);
+   const [category] = await pool.query(sql2);                    
+   res.render('home.ejs', {authors, category})
 });
 
 //API to get the author information based on an author Id
@@ -39,10 +42,36 @@ app.get('/api/author/:author_Id', async (req, res) => {
 
 app.get('/searchByAuthor', async (req, res) => {
    let authorId = req.query.authorId;
-   let sql = ``;
-   const [rows] = await pool.query(sql);              
+   let sql = `SELECT quote, firstName, lastName, authorId
+              FROM quotes
+              NATURAL JOIN authors
+              WHERE authorId = ?`;
+   const [rows] = await pool.query(sql, [authorId]);
    res.render('quotes.ejs', {rows})
 });
+
+app.get('/searchByCategory', async (req, res) => {
+   let category = req.query.category;
+   let sql = `SELECT quote, firstName, lastName, authorId, category
+              FROM quotes
+              NATURAL JOIN authors
+              WHERE category = ?`;
+   const [rows] = await pool.query(sql, [category]);
+   res.render('quotes.ejs', {rows})
+});
+
+app.get('/searchByLikes', async (req, res) => {
+   let min = req.query.min;
+   let max = req.query.max;
+   if (max === "" || max === undefined) max = Number.MAX_SAFE_INTEGER;
+   let sql = `SELECT quote, firstName, lastName, authorId
+              FROM quotes
+              NATURAL JOIN authors
+              WHERE likes BETWEEN ? AND ?`;
+   const [rows] = await pool.query(sql, [min, max]);
+   res.render('quotes.ejs', {rows})
+});
+
 //Searching quotes by keyword
 //NEVER have user input within the SQL statement!!
 app.get("/searchByKeyword", async(req, res) => {

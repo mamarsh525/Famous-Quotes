@@ -1,0 +1,206 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+  background-color: #fafafa;
+  color: #333;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+}
+
+h1 {
+  margin: 2rem 0 1rem 0;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: #222;
+  text-align: center;
+}
+
+h3 {
+  width: 100%;
+  max-width: 500px;
+  margin: 0.5rem auto;
+  text-align: left;
+}
+
+nav {
+  margin: 1.5rem 0;
+}
+
+nav a {
+  text-decoration: none;
+  color: #666;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+nav a:hover {
+  color: #000;
+  border-color: #999;
+  background-color: #fff;
+}
+
+#keywordError {
+  text-align: center;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.container {
+  max-width: 700px;
+  width: 100%;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+form {
+  width: 100%;
+  max-width: 500px;
+  margin: 0.5rem auto;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+form input,
+form select {
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+form button {
+  padding: 0.5rem 1.5rem;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  align-self: flex-start;
+}
+
+form button:hover {
+  border-color: #999;
+  background-color: #f5f5f5;
+}
+
+#searchByLikes {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  text-align: left;
+}
+
+#searchByLikes label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#searchByLikes input {
+  width: 150px;
+}
+
+#searchByLikes button {
+  flex-basis: 100%;
+}
+
+.quote-item {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid #eee;
+  transition: opacity 0.2s ease;
+}
+
+.quote-item:last-child {
+  border-bottom: none;
+}
+
+.quote-item i {
+  display: block;
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  font-style: italic;
+  color: #444;
+  line-height: 1.8;
+}
+
+.authorNames {
+  color: #666;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.authorNames:hover {
+  color: #000;
+  border-bottom: 1px solid #999;
+}
+
+/* Modal Styling */
+dialog {
+  border: none;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  padding: 2rem;
+  max-width: 500px;
+  margin: auto;
+}
+
+dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+#authorInfo {
+  text-align: center;
+}
+
+#authorInfo h1 {
+  margin-top: 1rem;
+  font-size: 1.8rem;
+}
+
+#authorInfo h2 {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #666;
+  margin: 0.75rem 0;
+}
+
+#authorPicture {
+  margin: 1rem 0;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+#closeModal {
+  float: right;
+  background: none;
+  border: 1px solid #ddd;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+#closeModal:hover {
+  border-color: #999;
+  background-color: #f5f5f5;
+}

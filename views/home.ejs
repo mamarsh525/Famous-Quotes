@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lab 6: Quote Finder</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     
@@ -11,13 +12,14 @@
 
 
     <form id="searchByKeywordForm" action="/searchByKeyword" method="GET">
-      Keyword: <input type="text" name="keyword" id="keyword">
+      <h3>Keyword:</h3> <input type="text" name="keyword" id="keyword">
       <button> Search by Keyword </button>
-    </form> <br><br>
-
+    </form>
+    <p id="keywordError" style="color: red; display: none;"></p>
+    
 
     <form action="/searchByAuthor" method="GET">
-      Author: 
+      <h3>Author:</h3>
       <select name="authorId">
 
         <% for (let i of authors) {%>
@@ -32,6 +34,30 @@
     </form>
 
 
+    <form action="/searchByCategory" method="GET">
+      <h3>Category:</h3>
+      <select name="category">
+
+        <% for (let i of category) {%>
+
+         <option value="<%= i.category %>">
+             <%= i.category %> </option>
+
+        <% } %> 
+      </select>
+
+      <button> Search by Category </button>
+      
+    </form>
+
+    
+    <form id="searchByLikes" action="/searchByLikes" method="GET">
+      <h3>Likes:</h3>
+      <label>Minimum Likes: <input type="number" name="min"></label>
+      <label>Maximum Likes: <input type="number" name="max"></label>
+      <button> Search by Likes </button>
+    </form>
+
     <script>
 
 
@@ -42,11 +68,16 @@
       function validateKeywordForm(){
 
         let keyword = document.querySelector("input[name=keyword]").value;
+        let errorMsg = document.querySelector("#keywordError");
+
         if (keyword.length < 3) {
-          alert("keyword must be at least 3 characters");
+          errorMsg.textContent = "Keyword must be at least 3 characters";
+          errorMsg.style.display = "block";
           event.preventDefault(); //prevents the form submission.
+        } else {
+          errorMsg.style.display = "none";
         }
-        
+
       }
 
 
